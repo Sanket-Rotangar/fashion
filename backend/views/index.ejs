@@ -1,0 +1,111 @@
+<% const featureProductsImages=["images/products/f1.jpg", "images/products/f2.jpg" ,"images/products/f3.jpg" , "images/products/f4.jpg" ,"images/products/f5.jpg" , "images/products/f6.jpg" ,"images/products/f7.jpg" , "images/products/f8.jpg" ]; 
+    
+    const featureProducts={
+    "heading": "Featured Products",
+    "brand" : "adidas" ,
+    "title" : "Cartoon Astronaut T-Shirts" , 
+    "price" : 78,
+    "image" : [...featureProductsImages], 
+    "rating" : 5, 
+    "category" : "Shirts" , 
+    "inStock" :true, 
+    "cartIcon" : true } 
+
+    const newArrivalsImages=["images/products/n1.jpg", "images/products/n2.jpg" ,"images/products/n3.jpg" , "images/products/n4.jpg" ,"images/products/n5.jpg" , "images/products/n6.jpg" ,"images/products/n7.jpg" , "images/products/n8.jpg" ]; 
+    
+    const newArrivals={
+    "heading": "New Arrivals",
+    "brand" : "adidas" ,
+    "title" : "Cartoon Astronaut T-Shirts" , 
+    "price" : 78,
+    "image" : [...newArrivalsImages], 
+    "rating" : 5, 
+    "category" : "Shirts" , 
+    "inStock" :true, 
+    "cartIcon" : true } 
+%> 
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ecommerce website</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://kit.fontawesome.com/0e53af926d.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+  
+  <!-- navbar -->
+  <%- include('navbar')%>
+
+
+    <!--main section-->
+
+    <%- include('hero') %>
+
+      <!-- Feature Product -->
+      <%- include('featureProduct.ejs', {data : featureProducts}) %>
+
+        <section id="off-banner" class="section-m1">
+          <h4>Repaire Services</h4>
+          <h2>Up to 70% Off - All t-Shirts & Accessories</h2>
+          <button class="normal">Explore More</button>
+        </section>
+        <%- include('featureProduct.ejs', {data : newArrivals})%>
+
+          <section id="banners" class="section-p1">
+            <div class="big-banners">
+              <div class="big-banners-1">
+                <h4>crazy deals</h4>
+                <h2>buy 1 get 1 free</h2>
+                <span>The best classic dress is on sale at coro</span>
+                <button class="banner-btn">Learn More</button>
+              </div>
+              <div class="big-banners-2">
+                <h4>spring/summer</h4>
+                <h2>upcomming season</h2>
+                <span>The best classic dress is on sale at cara</span>
+                <button class="banner-btn">Collection</button>
+              </div>
+            </div>
+            <div class="small-banners">
+              <div class="small-banners-1">
+                <h2>SEASONAL SALE</h2>
+                <h5>Winter Collection 50% Off</h5>
+              </div>
+              <div class="small-banners-2">
+                <h2>NEW FOOTWEAR COLLECTION</h2>
+                <h5>Spring/Summer 2022</h5>
+              </div>
+              <div class="small-banners-3">
+                <h2>T-SHIRTS</h2>
+                <h5>New Trendy Prints</h4>
+              </div>
+            </div>
+          </section>
+
+          <section id="newsletter">
+            <div class="newsletter-text">
+              <h3>Sign Up For Newsletters</h3>
+              <h5>get e-mail updates about out latest shop and <span>special offers</span></h5>
+            </div>
+            <div class="form">
+              <input type="email" placeholder="Your email address" id="email-address-input">
+              <button>Sign Up</button>
+            </div>
+          </section>
+
+          </main>
+
+          <!--footer section-->
+          <%- include('footer.ejs') %>
+
+
+            <script src="script.js"></script>
+</body>
+
+</html>

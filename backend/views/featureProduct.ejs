@@ -1,0 +1,30 @@
+<section class="product-section" class="section-p1">
+  <h1><%= data.heading %></h1>
+  <p>Summer Collection New Morden Design</p>
+  <div class="pro-collection">
+
+    <% for (let i=0; i < 8; i++){ %>
+      <div class="product-cart">
+        <img src="<%= data.image[i] %>" alt="product image" />
+        <span>
+          <%=data.brand%>
+        </span>
+        <h4>
+          <%= data.title %>
+        </h4>
+        <div class="stars">
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+        </div>
+        <h4 class="price">
+          <%=data.price %>
+        </h4>
+        <a href="#"><i class="fa-solid fa-cart-shopping buy-icon"></i></a>
+      </div>
+
+      <% } %>
+  </div>
+</section>
