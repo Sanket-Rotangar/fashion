@@ -1,16 +1,19 @@
+<!--IMPORTED from index.ejs: {title: "Feature Products", data: products}) -->
 <section class="product-section" class="section-p1">
-  <h1><%= data.heading %></h1>
+  <h1>
+    <%= title %>
+  </h1>
   <p>Summer Collection New Morden Design</p>
   <div class="pro-collection">
 
-    <% for (let i=0; i < 8; i++){ %>
+    <% data.forEach((prod)=> { %>
       <div class="product-cart">
-        <img src="<%= data.image[i] %>" alt="product image" />
+        <img src="<%= prod.image %>" alt="product image" />
         <span>
-          <%=data.brand%>
+          <%=prod.brand%> <%= prod._id %>
         </span>
         <h4>
-          <%= data.title %>
+          <%= prod.productName %>
         </h4>
         <div class="stars">
           <i class="fa-solid fa-star"></i>
@@ -19,12 +22,9 @@
           <i class="fa-solid fa-star"></i>
           <i class="fa-solid fa-star"></i>
         </div>
-        <h4 class="price">
-          <%=data.price %>
-        </h4>
-        <a href="#"><i class="fa-solid fa-cart-shopping buy-icon"></i></a>
+        <h4 class="price"><%= prod.price %></h4>
+        <i onclick="add('<%= prod._id %>')" class="fa-solid fa-cart-shopping buy-icon"></i>
       </div>
-
-      <% } %>
+      <% }) %>
   </div>
 </section>

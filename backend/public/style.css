@@ -124,6 +124,11 @@ body {
   width: 60px;
   height: 50px;
 }
+.hover-scale:hover {
+  transform: scale(1.3);
+  transition: transform 0.2s ease;
+}
+
 /* home main styles */
 
 /* hero section styles */
@@ -459,3 +464,206 @@ span {
   border-radius: 7px;
 }
 
+        /* Cart Page Specific Styles */
+        #page-header {
+            background-image: url(https://via.placeholder.com/1500x300/cce7d0/000000?text=Your+Cart);
+            /* Placeholder for a relevant banner image */
+            width: 100%;
+            height: 30vh;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            align-items: center;
+            padding: 14px;
+            text-align: center;
+            margin-top: 80px;
+            /* To account for fixed header */
+        }
+
+        #page-header h2,
+        #page-header p {
+            color: #222;
+            /* Changed to a dark color for better contrast on light banner */
+        }
+
+        #cart {
+            overflow-x: auto;
+            padding: 0 80px;
+        }
+
+        #cart table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            white-space: nowrap;
+        }
+
+        #cart table img {
+            width: 70px;
+        }
+
+        #cart table td:nth-child(1) {
+            width: 100px;
+            text-align: center;
+        }
+
+        #cart table td:nth-child(2) {
+            width: 150px;
+            text-align: center;
+        }
+
+        #cart table td:nth-child(3) {
+            width: 250px;
+            text-align: center;
+        }
+
+        #cart table td:nth-child(4),
+        #cart table td:nth-child(5),
+        #cart table td:nth-child(6) {
+            width: 150px;
+            text-align: center;
+        }
+
+        #cart table td:nth-child(5) input {
+            width: 50px;
+            padding: 10px 5px;
+            text-align: center;
+            outline: none;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        #cart table thead {
+            border: 1px solid #e2e9e1;
+            border-left: none;
+            border-right: none;
+        }
+
+        #cart table thead td {
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 13px;
+            padding: 18px 0;
+        }
+
+        #cart table tbody tr td {
+            padding-top: 15px;
+        }
+
+        #cart table tbody td {
+            font-size: 13px;
+        }
+
+        #cart .remove-item {
+            color: #ff0000;
+            font-size: 20px;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        #cart .remove-item:hover {
+            color: #cc0000;
+        }
+
+        #cart-add {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            padding: 0 80px;
+        }
+
+        #coupon {
+            width: 50%;
+            margin-bottom: 30px;
+        }
+
+        #coupon h3,
+        #subtotal h3 {
+            padding-bottom: 15px;
+        }
+
+        #coupon input {
+            width: 60%;
+            padding: 10px 20px;
+            outline: none;
+            border: 1px solid #e2e9e1;
+            margin-right: 10px;
+            border-radius: 4px;
+        }
+
+        #coupon button {
+            background-color: #088178;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            border: none;
+            font-size: 16px;
+        }
+
+        #subtotal {
+            width: 50%;
+            margin-bottom: 30px;
+            border: 1px solid #e2e9e1;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        #subtotal table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        #subtotal table td {
+            padding: 10px;
+            border: 1px solid #e2e9e1;
+            font-size: 14px;
+        }
+
+        #subtotal button {
+            background-color: #088178;
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            border: none;
+            font-size: 16px;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        #subtotal button:hover {
+            background-color: #066a5e;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quantity-control button {
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+            padding: 5px 10px;
+            cursor: pointer;
+            font-size: 18px;
+            border-radius: 4px;
+            transition: background-color 0.2s ease;
+        }
+
+        .quantity-control button:hover {
+            background-color: #e0e0e0;
+        }
+
+        .quantity-control input {
+            margin: 0 5px;
+            text-align: center;
+            width: 40px;
+            /* Adjust width as needed */
+            -moz-appearance: textfield;
+            /* Hide arrows for Firefox */
+        }

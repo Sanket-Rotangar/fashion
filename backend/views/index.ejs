@@ -1,30 +1,3 @@
-<% const featureProductsImages=["images/products/f1.jpg", "images/products/f2.jpg" ,"images/products/f3.jpg" , "images/products/f4.jpg" ,"images/products/f5.jpg" , "images/products/f6.jpg" ,"images/products/f7.jpg" , "images/products/f8.jpg" ]; 
-    
-    const featureProducts={
-    "heading": "Featured Products",
-    "brand" : "adidas" ,
-    "title" : "Cartoon Astronaut T-Shirts" , 
-    "price" : 78,
-    "image" : [...featureProductsImages], 
-    "rating" : 5, 
-    "category" : "Shirts" , 
-    "inStock" :true, 
-    "cartIcon" : true } 
-
-    const newArrivalsImages=["images/products/n1.jpg", "images/products/n2.jpg" ,"images/products/n3.jpg" , "images/products/n4.jpg" ,"images/products/n5.jpg" , "images/products/n6.jpg" ,"images/products/n7.jpg" , "images/products/n8.jpg" ]; 
-    
-    const newArrivals={
-    "heading": "New Arrivals",
-    "brand" : "adidas" ,
-    "title" : "Cartoon Astronaut T-Shirts" , 
-    "price" : 78,
-    "image" : [...newArrivalsImages], 
-    "rating" : 5, 
-    "category" : "Shirts" , 
-    "inStock" :true, 
-    "cartIcon" : true } 
-%> 
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -38,24 +11,31 @@
 </head>
 
 <body>
-  
+
   <!-- navbar -->
   <%- include('navbar')%>
 
-
     <!--main section-->
-
-    <%- include('hero') %>
+    <main>
+      <section id="hero">
+        <h4>Trade-in-offer</h4>
+        <h2>Super value deals</h2>
+        <h1>On all products</h1>
+        <p>save more coupons & up to 70% off!</p>
+        <button>Shop now</button>
+      </section>
 
       <!-- Feature Product -->
-      <%- include('featureProduct.ejs', {data : featureProducts}) %>
+      <%- include('featureProduct', {title: "Feature Products" , data}) %>
 
         <section id="off-banner" class="section-m1">
           <h4>Repaire Services</h4>
           <h2>Up to 70% Off - All t-Shirts & Accessories</h2>
           <button class="normal">Explore More</button>
         </section>
-        <%- include('featureProduct.ejs', {data : newArrivals})%>
+
+      <!-- New Arrivals -->
+      <%- include('featureProduct', {title: "New Arrivals" , data})%>
 
           <section id="banners" class="section-p1">
             <div class="big-banners">
@@ -99,13 +79,15 @@
             </div>
           </section>
 
-          </main>
+    </main>
 
-          <!--footer section-->
-          <%- include('footer.ejs') %>
+    <!--footer section-->
+    <%- include('footer.ejs') %>
 
+    
+<!-- for onclick functionality -->
+<script src="/JS/add.js"></script>
 
-            <script src="script.js"></script>
 </body>
 
 </html>

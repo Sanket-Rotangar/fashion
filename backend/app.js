@@ -1,20 +1,22 @@
-const express = require('express');
+// imports
+import express from 'express';
+import mongoose from "mongoose";
+import db from "./config/db.js";    
+
 const app = express();
+
+// set up
 app.use(express.json());
-const port = 3000;
 app.set("view engine", "ejs");
 app.set("views", "./views");
 app.use(express.static("public"));
+const port = 3000;
 
+// passing all routes
+import allRoutes from "./routes/route.js"
+app.use("/", allRoutes);
 
-app.get("/", (req, res) => {
-    res.render("index.ejs");
-})
-
-app.get("/login", (req, res) => {
-    res.render("login.ejs");
-})
-
+// app listening 
 app.listen(port, () =>{
     console.log(`Server running on http://localhost:${port}`);
 })

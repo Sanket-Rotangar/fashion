@@ -1,27 +1,28 @@
-/* Login/Signup Specific Styles */
+/* Login/Signup Specific Styles - Enhanced */
 
 body {
-    background: #f6f5f7;
+    background: #f6f5f7; /* Light background */
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    font-family: 'League Spartan', sans-serif;
+    font-family: "League Spartan", sans-serif;
     height: 100vh;
-    margin: -20px 0 50px;
+    margin: 0; /* Remove default body margin */
     overflow: hidden; /* Hide overflow during animation */
 }
 
 .container {
     background-color: #fff;
-    border-radius: 10px;
-    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25),
-                0 10px 10px rgba(0, 0, 0, 0.22);
+    border-radius: 15px; /* Slightly more rounded */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1), /* Softer, more refined shadow */
+                0 6px 6px rgba(0, 0, 0, 0.08);
     position: relative;
     overflow: hidden;
-    width: 768px;
-    max-width: 100%;
-    min-height: 480px;
+    width: 800px; /* Slightly wider for more breathing room */
+    max-width: 95%;
+    min-height: 500px; /* Slightly taller */
+    transition: all 0.6s ease-in-out; /* Smooth transition for container growth/shrink if any */
 }
 
 .form-container {
@@ -50,20 +51,53 @@ form {
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    padding: 0 50px;
+    padding: 0 60px; /* Increased padding */
     height: 100%;
     text-align: center;
 }
 
-form input {
-    background-color: #eee;
-    border: none;
-    padding: 12px 15px;
-    margin: 8px 0;
-    width: 100%;
-    border-radius: 5px; /* Added based on your existing button styles */
+form h1 {
+    font-size: 38px; /* Slightly adjusted to fit */
+    margin-bottom: 20px;
+    color: #222; /* Consistent with your h1 */
 }
 
+form p { /* For "or use your email..." text */
+    font-size: 15px;
+    color: #666;
+    margin: 10px 0 15px;
+}
+
+form input {
+    background-color: #f0f0f0; /* Lighter background for inputs */
+    border: 1px solid #e0e0e0; /* Subtle border */
+    padding: 14px 18px; /* More padding */
+    margin: 10px 0; /* More vertical spacing */
+    width: 100%;
+    border-radius: 8px; /* Slightly more rounded than default */
+    font-size: 16px; /* Clearer font size */
+    color: #465b52; /* Consistent text color */
+    outline: none; /* Remove default outline */
+    transition: border-color 0.3s ease;
+}
+
+form input:focus {
+    border-color: #088178; /* Highlight on focus */
+}
+
+form a { /* Forgot password link */
+    color: #465b52;
+    font-size: 14px;
+    text-decoration: none;
+    margin: 15px 0 25px; /* More spacing */
+    transition: color 0.3s ease;
+}
+
+form a:hover {
+    color: #088178; /* Consistent hover color */
+}
+
+/* Social icons styling */
 .social-icons {
     margin: 20px 0;
 }
@@ -74,34 +108,35 @@ form input {
     display: inline-flex;
     justify-content: center;
     align-items: center;
-    margin: 0 5px;
-    height: 40px;
-    width: 40px;
+    margin: 0 8px; /* More spacing between icons */
+    height: 45px; /* Slightly larger */
+    width: 45px; /* Slightly larger */
     text-decoration: none;
-    color: #333;
-    transition: background-color 0.3s ease;
+    color: #555; /* Slightly darker icon color */
+    font-size: 20px; /* Larger icon size */
+    transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .social-icons .icon:hover {
-    background-color: #eee;
+    background-color: #f0f0f0;
+    border-color: #cce7d0; /* A color from your feature boxes */
 }
 
+/* Button styling - using your existing .normal */
 form button.normal {
     margin-top: 20px;
-    /* Overriding specific properties if needed, but 'normal' button style is good */
+    letter-spacing: 0.5px; /* Slight letter spacing for appeal */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for buttons */
 }
-
-form button.ghost {
-    background-color: transparent;
-    border-color: #FFFFFF;
-    color: #FFFFFF;
-}
-form button.ghost:hover {
+form button.normal:hover {
     background-color: #088178;
     color: #fff;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15); /* More prominent shadow on hover */
+    transform: translateY(-2px); /* Slight lift on hover */
 }
 
 
+/* Overlay specific styles */
 .overlay-container {
     position: absolute;
     top: 0;
@@ -114,9 +149,9 @@ form button.ghost:hover {
 }
 
 .overlay {
-    background: #FF416C;
-    background: -webkit-linear-gradient(to right, #088178, #00564e); /* Adjusted gradient to match your brand color */
-    background: linear-gradient(to right, #088178, #00564e);
+    background: #088178; /* Solid base color */
+    background: -webkit-linear-gradient(to right, #00564e, #088178); /* Slightly adjusted gradient for depth */
+    background: linear-gradient(to right, #00564e, #088178);
     background-repeat: no-repeat;
     background-size: cover;
     background-position: 0 0;
@@ -144,6 +179,20 @@ form button.ghost:hover {
     transition: transform 0.6s ease-in-out;
 }
 
+.overlay-panel h1 {
+    font-size: 42px; /* Slightly larger for impact */
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.overlay-panel p {
+    font-size: 16px; /* Clearer paragraph text */
+    line-height: 24px;
+    letter-spacing: 0.5px;
+    margin: 20px 0 30px; /* More spacing */
+    color: rgba(255, 255, 255, 0.9); /* Slightly translucent white */
+}
+
 .overlay-left {
     transform: translateX(-20%);
 }
@@ -153,7 +202,27 @@ form button.ghost:hover {
     transform: translateX(0);
 }
 
-/* Animation Classes */
+/* Ghost button styling for the overlay */
+button.normal.ghost {
+    background-color: transparent;
+    border-color: #FFFFFF;
+    color: #FFFFFF;
+    border: 1px solid #FFFFFF; /* Ensure border is visible */
+    padding: 14px 28px; /* Adjusted padding for ghost button */
+    font-weight: 500; /* Slightly lighter weight than normal button */
+    box-shadow: none; /* No shadow for ghost button initially */
+}
+
+button.normal.ghost:hover {
+    background-color: rgba(255, 255, 255, 0.15); /* Subtle background on hover */
+    border-color: #FFFFFF;
+    color: #FFFFFF;
+    box-shadow: none;
+    transform: translateY(0); /* No lift for ghost button */
+}
+
+
+/* Animation Classes (remain largely the same, but values might be influenced by new widths/heights) */
 
 .container.right-panel-active .sign-in-container {
     transform: translateX(100%);
