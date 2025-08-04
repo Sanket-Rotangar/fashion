@@ -1,7 +1,7 @@
 // imports
 import express from 'express';
 import mongoose from "mongoose";
-import db from "./config/db.js";    
+import db from "./config/db.js";   
 
 const app = express();
 
@@ -10,6 +10,8 @@ app.use(express.json());
 app.set("view engine", "ejs");
 app.set("views", "./views");
 app.use(express.static("public"));
+app.use(express.urlencoded({extended: true}));
+
 const port = 3000;
 
 // passing all routes

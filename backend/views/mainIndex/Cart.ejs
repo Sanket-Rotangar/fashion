@@ -1,0 +1,134 @@
+    <html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Shopping Cart</title>
+        <link rel="stylesheet" href="/style.css">
+    </head>
+
+    <body>
+        <%- include('../navbar') %>
+
+            <section id="page-header">
+                <h2>Cart</h2>
+                <p>Add your coupon code & SAVE upto 70%!</p>
+            </section>
+
+            <section id="cart" class="section-p1"> 
+                <table>
+                    <thead>
+                        <tr>
+                            <td>Item</td>
+                            <td>IMAGE</td>
+                            <td>BRAND</td>
+                            <td>PRODUCT</td>
+                            <td>PRICE</td>
+                            <td colspan= "2">QUANTITY</td>
+                            <td></td>
+                            <td colspan= "2">SUBTOTAL</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% prodData.forEach((prod, index)=> { %>
+                            <tr>
+                                <td>
+                                    <%= index+1 %>
+                                </td>
+                                <td><img src="<%= prod.productId.image %>" alt="Product Image"></td>
+                                <td>
+                                    <%= prod.productId.brand %>
+                                </td>
+                                <td>
+                                    <%= prod.productId.productName %>
+                                </td>
+                                <td>$<%= prod.productId.price.toFixed(2) %>
+                                </td>
+                                <td colspan="2">
+                                    <div class="quantity-control">
+                                        <button class="decrease-qty" data-index="<%= index %>">-</button>
+                                        <input type="number" value="<%= prod.quantity %>" min="1" readonly
+                                            data-index="<%= index %>">
+                                        <button class="increase-qty" data-index="<%= index %>">+</button>
+                                    </div>
+                                </td>
+                                <td></td>
+                                <td colspan="2" class="item-total" data-index="<%= index %>" data-price="<%= prod.productId.price %>">
+                                    $<%= (prod.productId.price * prod.quantity).toFixed(2) %>
+                                </td>
+                            </tr>
+                            <% }) %>
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="cart-add" class="section-p1">
+            <div id="coupon">
+                <h3>Apply Coupon</h3>
+                <div>
+                    <input type="text" placeholder="Enter Your Coupon">
+                    <button class="normal">Apply</button>
+                </div>
+            </div>
+
+            <div id="subtotal">
+                <h3>Cart Totals</h3>
+                <table>
+                    <tr>
+                        <td>Cart Subtotal</td>
+                        <td>$364.18</td>
+                    </tr>
+                    <tr>
+                        <td>Shipping</td>
+                        <td>Free</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Total</strong></td>
+                        <td><strong>$364.18</strong></td>
+                    </tr>
+                </table>
+                <button class="normal">Proceed to checkout</button>
+            </div>
+        </section>
+
+            <%- include('../footer') %>
+                <script>
+                    document.addEventListener("DOMContentLoaded", () => {
+                        const increaseBtns = document.querySelectorAll(".increase-qty");
+                        const decreaseBtns = document.querySelectorAll(".decrease-qty");
+
+                        increaseBtns.forEach(btn => {
+                            btn.addEventListener("click", () => {
+                                const index = btn.getAttribute("data-index");
+                                const input = document.querySelector(`input[data-index='${index}']`);
+                                const itemTotal = document.querySelector(`.item-total[data-index='${index}']`);
+                                const price = parseFloat(itemTotal.getAttribute("data-price"));
+
+                                let quantity = parseInt(input.value);
+                                input.value = quantity + 1;
+
+                                itemTotal.textContent = `$${((quantity + 1) * price).toFixed(2)}`;
+                            });
+                        });
+
+                        decreaseBtns.forEach(btn => {
+                            btn.addEventListener("click", () => {
+                                const index = btn.getAttribute("data-index");
+                                const input = document.querySelector(`input[data-index='${index}']`);
+                                const itemTotal = document.querySelector(`.item-total[data-index='${index}']`);
+                                const price = parseFloat(itemTotal.getAttribute("data-price"));
+
+                                let quantity = parseInt(input.value);
+                                if (quantity > 1) {
+                                    input.value = quantity - 1;
+                                    itemTotal.textContent = `$${((quantity - 1) * price).toFixed(2)}`;
+                                }
+                            });
+                        });
+                    });
+                </script>
+
+
+    </body>
+
+    </html>

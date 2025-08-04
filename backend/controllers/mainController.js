@@ -1,4 +1,3 @@
-import { get } from "mongoose";
 import Cart from "../models/cart.js";
 import Product from "../models/product.js";
 
@@ -16,15 +15,15 @@ export const loginController = (req, res) => {
 export const addProducts = async (req, res) => {
   const products = req.body;
   await Product.insertMany(products);
-  res.render("index", { data: products });
+  res.render("  mainIndex/index", { data: products });
 };
 
 // Get All Products on home page
 export const getAllProducts = async (req, res) => {
   const products = await Product.find();
   console.log("Products fetched:", products.length);
-  // res.json(products);
-  res.render("index", { data: products });
+  console.log(products);
+  res.render("mainIndex/index", { data: products }); 
 };
 
 // Add products to Cart
@@ -82,13 +81,8 @@ export const getCart = async (req, res) => {
   // console.log("Cart data for the user:", data.products.length);
   // data = cart>products object |  data.products = product object
   // console.log("prodData:", data.products, "userId:", userId, "cartData:", data);
-  res.render("Cart", { prodData: data.products, userId: userId, cartData: data });
+  res.render("mainIndex/Cart", { prodData: data.products, userId: userId, cartData: data });
 }
-
-// Admin Controller
-export const adminController = (req, res) => {
-  res.send("Admin Page");
-};
 
 // Exporting all controllers
 const mainController = {
@@ -98,7 +92,6 @@ const mainController = {
   getAllProducts,
   addToCart,
   getCart,
-  adminController
 };
 
 export default mainController;

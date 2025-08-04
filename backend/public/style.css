@@ -33,7 +33,7 @@ p {
   margin: 15px 0 20px 0;
 }
 .section-p1 {
-  padding: 40px 0;
+  padding: 40px 100px;
 }
 .section-m1 {
   margin: 40px 0;
@@ -69,7 +69,7 @@ body {
   padding: 20px 80px;
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
   z-index: 999;
-  position:fixed;
+  position: fixed;
   top: 0;
   left: 0;
   right: 0;
@@ -120,7 +120,7 @@ body {
   left: 20px;
 }
 
-.header-logo img{
+.header-logo img {
   width: 60px;
   height: 50px;
 }
@@ -149,14 +149,12 @@ body {
   padding-bottom: 15px;
   font-size: 40px;
 }
-#hero h2{
+#hero h2 {
   font-size: 70px;
-
 }
 #hero h1 {
   color: #088178;
   font-size: 70px;
-
 }
 #hero button {
   background-color: transparent;
@@ -435,235 +433,418 @@ span {
 
 /* footer section styles */
 
-#footer{
+#footer {
   display: flex;
-  align-items:flex-start;
+  align-items: flex-start;
   justify-content: space-between;
   padding: 75px;
   background-color: #ececec;
 }
-#footer div{
+#footer div {
 }
-#footer p, #footer a{
+#footer p,
+#footer a {
   color: rgb(109, 109, 109);
   text-decoration: none;
 }
-#footer a:hover{
-  color:#088178;
+#footer a:hover {
+  color: #088178;
 }
-#footer .about a{
+#footer .about a {
   display: block;
-  padding:8px 0;
+  padding: 8px 0;
 }
-#footer .myaccount a{
+#footer .myaccount a {
   display: block;
-  padding:8px 0;
+  padding: 8px 0;
 }
-#footer .download img{
+#footer .download img {
   border: 1px solid #08817969;
   border-radius: 7px;
 }
 
-        /* Cart Page Specific Styles */
-        #page-header {
-            background-image: url(https://via.placeholder.com/1500x300/cce7d0/000000?text=Your+Cart);
-            /* Placeholder for a relevant banner image */
-            width: 100%;
-            height: 30vh;
-            background-size: cover;
-            display: flex;
-            justify-content: center;
-            flex-direction: column;
-            align-items: center;
-            padding: 14px;
-            text-align: center;
-            margin-top: 80px;
-            /* To account for fixed header */
-        }
 
-        #page-header h2,
-        #page-header p {
-            color: #222;
-            /* Changed to a dark color for better contrast on light banner */
-        }
+/* ----------------------------------------------------------------------------------------------------------------------------------- */
+/* Cart Page Specific Styles */
+#page-header {
+  background-image: url(https://via.placeholder.com/1500x300/cce7d0/000000?text=Your+Cart);
+  /* Placeholder for a relevant banner image */
+  width: 100%;
+  height: 30vh;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px;
+  text-align: center;
+  margin-top: 80px;
+  /* To account for fixed header */
+}
 
-        #cart {
-            overflow-x: auto;
-            padding: 0 80px;
-        }
+#page-header h2,
+#page-header p {
+  color: #222;
+  /* Changed to a dark color for better contrast on light banner */
+}
 
-        #cart table {
-            width: 100%;
-            border-collapse: collapse;
-            table-layout: fixed;
-            white-space: nowrap;
-        }
+#cart {
+  overflow-x: auto;
+  padding: 0 80px;
+}
 
-        #cart table img {
-            width: 70px;
-        }
+#cart table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  white-space: nowrap;
+}
 
-        #cart table td:nth-child(1) {
-            width: 100px;
-            text-align: center;
-        }
+#cart table img {
+  width: 70px;
+}
 
-        #cart table td:nth-child(2) {
-            width: 150px;
-            text-align: center;
-        }
+#cart table td:nth-child(1) {
+  width: 100px;
+  text-align: center;
+}
 
-        #cart table td:nth-child(3) {
-            width: 250px;
-            text-align: center;
-        }
+#cart table td:nth-child(2) {
+  width: 150px;
+  text-align: center;
+}
 
-        #cart table td:nth-child(4),
-        #cart table td:nth-child(5),
-        #cart table td:nth-child(6) {
-            width: 150px;
-            text-align: center;
-        }
+#cart table td:nth-child(3) {
+  width: 250px;
+  text-align: center;
+}
 
-        #cart table td:nth-child(5) input {
-            width: 50px;
-            padding: 10px 5px;
-            text-align: center;
-            outline: none;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            font-size: 16px;
-        }
+#cart table td:nth-child(4),
+#cart table td:nth-child(5),
+#cart table td:nth-child(6) {
+  width: 150px;
+  text-align: center;
+}
 
-        #cart table thead {
-            border: 1px solid #e2e9e1;
-            border-left: none;
-            border-right: none;
-        }
+#cart table td:nth-child(5) input {
+  width: 50px;
+  padding: 10px 5px;
+  text-align: center;
+  outline: none;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 16px;
+}
 
-        #cart table thead td {
-            font-weight: 700;
-            text-transform: uppercase;
-            font-size: 13px;
-            padding: 18px 0;
-        }
+#cart table thead {
+  border: 1px solid #e2e9e1;
+  border-left: none;
+  border-right: none;
+}
 
-        #cart table tbody tr td {
-            padding-top: 15px;
-        }
+#cart table thead td {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 13px;
+  padding: 18px 0;
+}
 
-        #cart table tbody td {
-            font-size: 13px;
-        }
+#cart table tbody tr td {
+  padding-top: 15px;
+}
 
-        #cart .remove-item {
-            color: #ff0000;
-            font-size: 20px;
-            cursor: pointer;
-            transition: color 0.2s ease;
-        }
+#cart table tbody td {
+  font-size: 13px;
+}
 
-        #cart .remove-item:hover {
-            color: #cc0000;
-        }
+#cart .remove-item {
+  color: #ff0000;
+  font-size: 20px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
 
-        #cart-add {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            padding: 0 80px;
-        }
+#cart .remove-item:hover {
+  color: #cc0000;
+}
 
-        #coupon {
-            width: 50%;
-            margin-bottom: 30px;
-        }
+#cart-add {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 0 80px;
+}
 
-        #coupon h3,
-        #subtotal h3 {
-            padding-bottom: 15px;
-        }
+#coupon {
+  width: 50%;
+  margin-bottom: 30px;
+}
 
-        #coupon input {
-            width: 60%;
-            padding: 10px 20px;
-            outline: none;
-            border: 1px solid #e2e9e1;
-            margin-right: 10px;
-            border-radius: 4px;
-        }
+#coupon h3,
+#subtotal h3 {
+  padding-bottom: 15px;
+}
 
-        #coupon button {
-            background-color: #088178;
-            color: #fff;
-            padding: 10px 20px;
-            border-radius: 4px;
-            cursor: pointer;
-            border: none;
-            font-size: 16px;
-        }
+#coupon input {
+  width: 60%;
+  padding: 10px 20px;
+  outline: none;
+  border: 1px solid #e2e9e1;
+  margin-right: 10px;
+  border-radius: 4px;
+}
 
-        #subtotal {
-            width: 50%;
-            margin-bottom: 30px;
-            border: 1px solid #e2e9e1;
-            padding: 30px;
-            border-radius: 10px;
-        }
+#coupon button {
+  background-color: #088178;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  border: none;
+  font-size: 16px;
+}
 
-        #subtotal table {
-            border-collapse: collapse;
-            width: 100%;
-            margin-bottom: 20px;
-        }
+#subtotal {
+  width: 50%;
+  margin-bottom: 30px;
+  border: 1px solid #e2e9e1;
+  padding: 30px;
+  border-radius: 10px;
+}
 
-        #subtotal table td {
-            padding: 10px;
-            border: 1px solid #e2e9e1;
-            font-size: 14px;
-        }
+#subtotal table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-bottom: 20px;
+}
 
-        #subtotal button {
-            background-color: #088178;
-            color: #fff;
-            padding: 12px 20px;
-            border-radius: 4px;
-            cursor: pointer;
-            border: none;
-            font-size: 16px;
-            width: 100%;
-            margin-top: 10px;
-        }
+#subtotal table td {
+  padding: 10px;
+  border: 1px solid #e2e9e1;
+  font-size: 14px;
+}
 
-        #subtotal button:hover {
-            background-color: #066a5e;
-        }
+#subtotal button {
+  background-color: #088178;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  border: none;
+  font-size: 16px;
+  width: 100%;
+  margin-top: 10px;
+}
 
-        .quantity-control {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+#subtotal button:hover {
+  background-color: #066a5e;
+}
 
-        .quantity-control button {
-            background-color: #f0f0f0;
-            border: 1px solid #ccc;
-            padding: 5px 10px;
-            cursor: pointer;
-            font-size: 18px;
-            border-radius: 4px;
-            transition: background-color 0.2s ease;
-        }
+.quantity-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
-        .quantity-control button:hover {
-            background-color: #e0e0e0;
-        }
+.quantity-control button {
+  background-color: #f0f0f0;
+  border: 1px solid #ccc;
+  padding: 5px 10px;
+  cursor: pointer;
+  font-size: 18px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
 
-        .quantity-control input {
-            margin: 0 5px;
-            text-align: center;
-            width: 40px;
-            /* Adjust width as needed */
-            -moz-appearance: textfield;
-            /* Hide arrows for Firefox */
-        }
+.quantity-control button:hover {
+  background-color: #e0e0e0;
+}
+
+.quantity-control input {
+  margin: 0 5px;
+  text-align: center;
+  width: 40px;
+
+}
+/* ----------------------------------------------------ADMIN PAGE------------------------------------------------------------------------ */
+
+/* Admin Dashboard Specific Styles */
+
+body {
+    background-color: #f4f6f9; /* Light background for dashboard */
+}
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background-color: #2c3e50; /* Darker sidebar background */
+    color: #ecf0f1;
+    padding: 20px;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.dashboard-logo {
+    width: 70px;
+    height: auto;
+    border-radius: 50%;
+    margin-bottom: 10px;
+    border: 2px solid #088178;
+}
+
+.sidebar-header h2 {
+    color: #ecf0f1;
+    font-size: 24px;
+    margin-top: 10px;
+}
+
+.sidebar-nav ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar-nav li {
+    margin-bottom: 10px;
+}
+
+.sidebar-nav a {
+    display: block;
+    color: #ecf0f1;
+    text-decoration: none;
+    padding: 12px 15px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    font-size: 17px;
+}
+
+.sidebar-nav a i {
+    margin-right: 10px;
+    font-size: 18px;
+}
+
+.sidebar-nav a:hover,
+.sidebar-nav a.active {
+    background-color: #088178; /* Accent color for active/hover */
+    color: #fff;
+}
+
+/* Main Content */
+.main-content {
+    flex-grow: 1;
+    padding: 20px 40px;
+    background-color: #f4f6f9;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.dashboard-header h1 {
+    font-size: 36px;
+    color: #333;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+}
+
+.header-actions .normal {
+    margin-right: 20px;
+    background-color: #088178;
+    color: #fff;
+}
+
+.header-actions .normal:hover {
+    background-color: #066a5e;
+}
+
+.user-profile {
+    color: #555;
+    text-decoration: none;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+}
+
+.user-profile i {
+    margin-right: 8px;
+    font-size: 24px;
+}
+
+/* Product Management Table - adapting from cart table styles */
+.product-management-table table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden; /* Ensures rounded corners apply to content */
+}
+
+.product-management-table thead {
+    background-color: #f8f8f8;
+    border-bottom: 1px solid #e2e9e1;
+}
+
+.product-management-table th,
+.product-management-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    font-size: 15px;
+    color: #333;
+}
+
+.product-management-table thead th {
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #555;
+}
+
+.product-management-table tbody tr:hover {
+    background-color: #f0f0f0;
+}
+
+.product-management-table img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.action-btn {
+    color: #088178;
+    font-size: 18px;
+    margin: 0 5px;
+    transition: color 0.2s ease;
+}
+
+.action-btn:hover {
+    color: #066a5e;
+}
+
+.delete-btn {
+    color: #e74c3c;
+}
+
+.delete-btn:hover {
+    color: #c0392b;
+}
