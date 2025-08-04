@@ -23,11 +23,7 @@ router.get("/cart/:userId", mainController.getCart);
 
 
 // admin page routes
-
 router.get("/admin", adminController.adminPage);
-
-// router.get("/admin/products", adminController.getAllProductsAdmin);
-
 router.get("/admin/:page", adminController.adminPage);
 
 

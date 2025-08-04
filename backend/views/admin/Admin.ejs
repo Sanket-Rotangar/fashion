@@ -5,25 +5,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard - Fashion Store</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/style.css">
 </head>
 
 <body>
 
     <div class="dashboard-container">
         <%- include('sidebar') %>
-        
-        <main class="main-content">
-            <% if (page=='dashboard' ) { %>
-                <%- include('dashboard') %>
-            <% } else if (page=='products' ) { %>
-                <%- include('products') %>
-            <% } else if (page=='orders' ) { %>
-                <%- include('orders') %>
-            <% } else { %>
-                <%- include('dashboard') %>
-            <% } %>
-        </main>
+
+            <main class="main-content">
+                <% if(page=='' ){ %>
+                    <%- include(`../admin/dashboard`) %>
+                <% }else if (page=='products' ){ %>
+                    <%- include(`../admin/products`) %>
+                <% }else if (page=='orders' ){ %>
+                    <%- include(`../admin/orders`) %>
+                <% }else { %>
+                    <%- include(`../admin/dashboard`) %>
+                <% } %>
+            </main>
 
     </div>
 
