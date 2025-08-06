@@ -2,8 +2,9 @@ import Cart from "../models/cart.js";
 import Product from "../models/product.js";
 
 //Home Controller
-export const homeController = (req, res) => {
-  res.redirect("/products");
+export const homeController = async (req, res) => {
+    const products = await Product.find();
+    res.render("mainIndex/index", { data: products });
 };
 
 // Login Controller
