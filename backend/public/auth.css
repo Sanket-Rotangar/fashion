@@ -1,263 +1,79 @@
-/* Login/Signup Specific Styles - Enhanced */
-
 body {
-    background: #f6f5f7; /* Light background */
+    font-family: 'Spartan', sans-serif;
+    background-color: #f6f6f6;
     display: flex;
     justify-content: center;
     align-items: center;
-    flex-direction: column;
-    font-family: "League Spartan", sans-serif;
     height: 100vh;
-    margin: 0; /* Remove default body margin */
-    overflow: hidden; /* Hide overflow during animation */
+    margin: 0;
 }
 
 .container {
     background-color: #fff;
-    border-radius: 15px; /* Slightly more rounded */
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1), /* Softer, more refined shadow */
-                0 6px 6px rgba(0, 0, 0, 0.08);
-    position: relative;
-    overflow: hidden;
-    width: 800px; /* Slightly wider for more breathing room */
-    max-width: 95%;
-    min-height: 500px; /* Slightly taller */
-    transition: all 0.6s ease-in-out; /* Smooth transition for container growth/shrink if any */
-}
-
-.form-container {
-    position: absolute;
-    top: 0;
-    height: 100%;
-    transition: all 0.6s ease-in-out;
-}
-
-.sign-in-container {
-    left: 0;
-    width: 50%;
-    z-index: 2;
-}
-
-.sign-up-container {
-    left: 0;
-    width: 50%;
-    opacity: 0;
-    z-index: 1;
-}
-
-form {
-    background-color: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    padding: 0 60px; /* Increased padding */
-    height: 100%;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    width: 400px;
     text-align: center;
 }
 
-form h1 {
-    font-size: 38px; /* Slightly adjusted to fit */
+h2 {
     margin-bottom: 20px;
-    color: #222; /* Consistent with your h1 */
+    color: #333;
 }
 
-form p { /* For "or use your email..." text */
-    font-size: 15px;
-    color: #666;
-    margin: 10px 0 15px;
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
 }
 
-form input {
-    background-color: #f0f0f0; /* Lighter background for inputs */
-    border: 1px solid #e0e0e0; /* Subtle border */
-    padding: 14px 18px; /* More padding */
-    margin: 10px 0; /* More vertical spacing */
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #555;
+}
+
+.input-group input {
     width: 100%;
-    border-radius: 8px; /* Slightly more rounded than default */
-    font-size: 16px; /* Clearer font size */
-    color: #465b52; /* Consistent text color */
-    outline: none; /* Remove default outline */
-    transition: border-color 0.3s ease;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
 }
 
-form input:focus {
-    border-color: #088178; /* Highlight on focus */
-}
-
-form a { /* Forgot password link */
-    color: #465b52;
-    font-size: 14px;
-    text-decoration: none;
-    margin: 15px 0 25px; /* More spacing */
-    transition: color 0.3s ease;
-}
-
-form a:hover {
-    color: #088178; /* Consistent hover color */
-}
-
-/* Social icons styling */
-.social-icons {
-    margin: 20px 0;
-}
-
-.social-icons .icon {
-    border: 1px solid #ddd;
-    border-radius: 50%;
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    margin: 0 8px; /* More spacing between icons */
-    height: 45px; /* Slightly larger */
-    width: 45px; /* Slightly larger */
-    text-decoration: none;
-    color: #555; /* Slightly darker icon color */
-    font-size: 20px; /* Larger icon size */
-    transition: background-color 0.3s ease, border-color 0.3s ease;
-}
-
-.social-icons .icon:hover {
-    background-color: #f0f0f0;
-    border-color: #cce7d0; /* A color from your feature boxes */
-}
-
-/* Button styling - using your existing .normal */
-form button.normal {
-    margin-top: 20px;
-    letter-spacing: 0.5px; /* Slight letter spacing for appeal */
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for buttons */
-}
-form button.normal:hover {
+button {
+    width: 100%;
+    padding: 10px;
     background-color: #088178;
     color: #fff;
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15); /* More prominent shadow on hover */
-    transform: translateY(-2px); /* Slight lift on hover */
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
 }
 
-
-/* Overlay specific styles */
-.overlay-container {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    width: 50%;
-    height: 100%;
-    overflow: hidden;
-    transition: transform 0.6s ease-in-out;
-    z-index: 100;
+button:hover {
+    background-color: #06635b;
 }
 
-.overlay {
-    background: #088178; /* Solid base color */
-    background: -webkit-linear-gradient(to right, #00564e, #088178); /* Slightly adjusted gradient for depth */
-    background: linear-gradient(to right, #00564e, #088178);
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: 0 0;
-    color: #FFFFFF;
-    position: relative;
-    left: -100%;
-    height: 100%;
-    width: 200%;
-    transform: translateX(0);
-    transition: transform 0.6s ease-in-out;
+p {
+    margin-top: 20px;
 }
 
-.overlay-panel {
-    position: absolute;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    padding: 0 40px;
-    text-align: center;
-    top: 0;
-    height: 100%;
-    width: 50%;
-    transform: translateX(0);
-    transition: transform 0.6s ease-in-out;
+a {
+    color: #088178;
+    text-decoration: none;
 }
 
-.overlay-panel h1 {
-    font-size: 42px; /* Slightly larger for impact */
-    margin-bottom: 15px;
-    color: #fff;
+a:hover {
+    text-decoration: underline;
 }
 
-.overlay-panel p {
-    font-size: 16px; /* Clearer paragraph text */
-    line-height: 24px;
-    letter-spacing: 0.5px;
-    margin: 20px 0 30px; /* More spacing */
-    color: rgba(255, 255, 255, 0.9); /* Slightly translucent white */
-}
-
-.overlay-left {
-    transform: translateX(-20%);
-}
-
-.overlay-right {
-    right: 0;
-    transform: translateX(0);
-}
-
-/* Ghost button styling for the overlay */
-button.normal.ghost {
-    background-color: transparent;
-    border-color: #FFFFFF;
-    color: #FFFFFF;
-    border: 1px solid #FFFFFF; /* Ensure border is visible */
-    padding: 14px 28px; /* Adjusted padding for ghost button */
-    font-weight: 500; /* Slightly lighter weight than normal button */
-    box-shadow: none; /* No shadow for ghost button initially */
-}
-
-button.normal.ghost:hover {
-    background-color: rgba(255, 255, 255, 0.15); /* Subtle background on hover */
-    border-color: #FFFFFF;
-    color: #FFFFFF;
-    box-shadow: none;
-    transform: translateY(0); /* No lift for ghost button */
-}
-
-
-/* Animation Classes (remain largely the same, but values might be influenced by new widths/heights) */
-
-.container.right-panel-active .sign-in-container {
-    transform: translateX(100%);
-}
-
-.container.right-panel-active .sign-up-container {
-    transform: translateX(100%);
-    opacity: 1;
-    z-index: 5;
-    animation: show 0.6s;
-}
-
-@keyframes show {
-    0%, 49.99% {
-        opacity: 0;
-        z-index: 1;
-    }
-    50%, 100% {
-        opacity: 1;
-        z-index: 5;
-    }
-}
-
-.container.right-panel-active .overlay-container {
-    transform: translateX(-100%);
-}
-
-.container.right-panel-active .overlay {
-    transform: translateX(50%);
-}
-
-.container.right-panel-active .overlay-left {
-    transform: translateX(0);
-}
-
-.container.right-panel-active .overlay-right {
-    transform: translateX(20%);
+.error-message {
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 10px;
+    border: 1px solid #f5c6cb;
+    border-radius: 5px;
+    margin-bottom: 20px;
 }

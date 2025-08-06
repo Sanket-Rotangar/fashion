@@ -1,30 +1,45 @@
-// importing the required modules
-import mainController from "../controllers/mainController.js"; //imported the whole controller as mainController and then used every export as a .variable
-import adminController from "../controllers/adminController.js"; //imported the whole controller as adminController and then used every export as a .variable
+import { getRegister, postRegister, getLogin, postLogin, getLogout } from "../controllers/authController.js";
+import mainController from "../controllers/mainController.js";
+import { getAdminLogin, postAdminLogin, getAdminDashboard, getLogout as adminLogout } from "../controllers/adminController.js";
+import auth from '../middleware/auth.js';
+import adminAuth from '../middleware/adminAuth.js';
 
-// we use {} because the path has multiple export functions
-
-import express from "express"; //importing express to create a router
+import express from "express";
 const router = express.Router();
 
-// index page routes
-router.get("/", mainController.homeController);
+router.get("/", (req, res) => {
+    if (req.cookies.token) {
+        res.redirect("/home");
+    } else {
+        res.redirect("/login");
+    }
+});
+router.get("/home", auth, mainController.homeController);
 
-router.get("/login", mainController.loginController);
+router.get("/register", getRegister);
 
-router.post("/products", mainController.addProducts);
+router.post("/register", postRegister);
 
-router.get("/products", mainController.getAllProducts);
+router.get("/login", getLogin);
 
-router.route('/cart').post(mainController.addToCart);  //another way of writing the route
-// router.post("/cart", mainController.addToCart);
+router.post("/login", postLogin);
 
-router.get("/cart/:userId", mainController.getCart);
+router.get("/logout", getLogout);
 
+router.get("/products", auth, mainController.getAllProducts);
 
-// admin page routes
-router.get("/admin", adminController.adminPage);
-router.get("/admin/:page", adminController.adminPage);
+router.route('/cart').post(auth, mainController.addToCart);
+
+router.get("/cart/:userId", auth, mainController.getCart);
+
+router.get("/admin/login", getAdminLogin);
+
+router.post("/admin/login", postAdminLogin);
+
+router.get("/admin/logout", adminLogout);
+
+router.get("/admin/:page", adminAuth, getAdminDashboard);
+router.get("/admin/", adminAuth, getAdminDashboard);
 
 
 export default router;
